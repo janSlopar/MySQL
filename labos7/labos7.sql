@@ -10,4 +10,9 @@ INNER JOIN odjel ON odjel.sifOdjel = kvar.sifOdjel
 GROUP BY odjel.nazivOdjel
 HAVING SUM(kvar.satiKvar) > 1
 ORDER BY SUM(kvar.brojRadnika) ASC
-LIMIT 5;
+LIMIT 5
+
+/*
+2.
+
+*/
