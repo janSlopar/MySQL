@@ -302,6 +302,23 @@ WHERE mjestaS.nazivMjesto = 'Bjelovar' AND
 	 ocjene.ocjena > 3
 -- limit 0, 2;
 
+/*
+Potrebno je ispisati sve studente koji imaju mjesto stanovanja u županiji „Splitskodalmatinska županija“, 
+a studiraju na ustanovi koja ima sjedište u županiji „Grad Zagreb“
+*/
+
+SELECT * 
+FROM studenti
+INNER JOIN mjesta AS mjestaS ON mjestaS.postbr = studenti.postBrStanovanja
+INNER JOIN zupanije AS zupanijeS ON zupanijeS.id = mjestaS.idZupanija
+INNER JOIN ocjene ON ocjene.jmbagStudent = studenti.jmbag
+INNER JOIN kolegiji ON kolegiji.id = ocjene.idKolegij
+INNER JOIN smjerovi ON smjerovi.id = kolegiji.idSmjer
+INNER JOIN ustanove ON ustanove.oib = smjerovi.oibUstanova
+INNER JOIN mjesta AS mjestaU ON mjestaU.postbr = ustanove.postbr
+INNER JOIN zupanije AS zupanijeU ON zupanijeU.id = mjestaU.idZupanija
+WHERE zupanijeS.nazivZupanija = "Splitsko-dalmatinska županija" AND 
+	zupanijeU.nazivZupanija = "Grad Zagreb";
 
 
 
